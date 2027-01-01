@@ -22,6 +22,18 @@
 <div class="main-column">
 <header class="topbar"><div class="mobile-brand"><span class="brand-symbol">L<span>+</span></span> LEVELUP <b>365</b></div><div class="top-date" id="topDate">YOUR PERSONAL PROGRESS TRACKER</div><button class="top-avatar" id="profileBtn">B</button></header>
 <main>
+<section id="authGate" class="auth-gate">
+  <div class="auth-brand"><span class="brand-symbol">L<span>+</span></span><span>LEVELUP<small>365 / THE LONG GAME</small></span></div>
+  <div class="auth-copy"><div class="eyebrow">YOUR LIFE. YOUR QUEST.</div><h1>Welcome to<br><em>your long game.</em></h1><p>Masuk untuk melanjutkan perjalanan. Quest, XP, dan progress lu bakal tetap aman di akun.</p></div>
+  <div class="auth-card">
+    <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="login">Login</button><button type="button" class="auth-tab" data-auth-tab="register">Create account</button></div>
+    <form id="loginForm" class="auth-form"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="nama@email.com" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password akun" required><button class="button button-dark full-button" type="submit">Login to LEVELUP <span>↗</span></button></form>
+    <form id="registerForm" class="auth-form hidden"><label for="registerName">Nama panggilan</label><input id="registerName" maxlength="24" autocomplete="nickname" placeholder="Nama lu" required><label for="registerEmail">Email</label><input id="registerEmail" type="email" autocomplete="email" placeholder="nama@email.com" required><label for="registerPassword">Password</label><input id="registerPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Minimal 10 karakter" required><button class="button button-dark full-button" type="submit">Create my account <span>↗</span></button></form>
+    <p id="authMessage" class="auth-message" role="status"></p>
+    <small class="auth-privacy">Akun pribadi · Data tersimpan di cloud · Logout kapan saja</small>
+  </div>
+  <div class="auth-foot">365 DAYS. ONE DIRECTION. REAL PROGRESS.</div>
+</section>
 <section id="welcome" class="welcome hidden"><div class="welcome-kicker"><span></span> A PERSONAL OPERATING SYSTEM</div><h1>Play the<br><em>long game.</em></h1><p>Hidup bukan lomba sprint. Bangun rutinitas, kejar target, dan lihat sejauh apa lu berkembang.</p><form id="startForm"><label for="playerName">Panggilan lu</label><input id="playerName" maxlength="24" placeholder="Tulis nama..." required><button class="button button-dark" type="submit">Mulai perjalanan <span>↗</span></button></form><div class="welcome-foot">365 hari. Satu arah. Progress nyata.</div></section>
 <section id="dashboard" class="hidden">
 <div class="hero-row"><div><div class="eyebrow"><span class="live-dot"></span> YOUR JOURNEY / <span id="todayLabel">TODAY</span></div><h1 id="greeting">Build a life<br>you <em>don't need<br>to escape from.</em></h1><p class="hero-copy">Satu langkah yang beres hari ini lebih berharga dari sepuluh rencana yang cuma disimpan.</p></div><div class="hero-stamp"><span>LVL</span><b id="levelNum">01</b><small id="rankName">ROOKIE</small></div></div>
