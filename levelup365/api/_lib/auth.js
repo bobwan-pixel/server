@@ -16,6 +16,7 @@ function verifyPassword(password, stored) {
   return target.length === actual.length && crypto.timingSafeEqual(actual, target);
 }
 function send(res, status, body) {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.status(status).json(body);
 }
 function readCookie(req) {
