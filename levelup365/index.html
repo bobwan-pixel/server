@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="LEVELUP 365 - ubah target hidup jadi quest yang bisa diselesaikan.">
+<link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./styles.css">
+<title>LEVELUP 365</title>
+</head>
+<body>
+<div id="app">
+<header class="topbar"><a class="brand" href="#" aria-label="LEVELUP 365"><span class="brand-mark">L</span><span>LEVELUP <b>365</b></span></a><button id="profileBtn" class="avatar" aria-label="Profil">B</button></header>
+<main>
+<section id="welcome" class="welcome hidden"><div class="eyebrow">YOUR YEAR. YOUR RULES.</div><h1>Naik level di<br><em>kehidupan nyata.</em></h1><p>Bikin target, pecah jadi quest kecil, lalu selesaikan satu per satu.</p><form id="startForm"><label for="playerName">Nama panggilan</label><input id="playerName" maxlength="24" placeholder="Nama lu" required><button class="primary" type="submit">Mulai perjalanan <span>→</span></button></form><small>Profil versi awal disimpan di perangkat ini.</small></section>
+<section id="dashboard" class="hidden">
+<div class="hello"><div><div class="eyebrow" id="todayLabel">HARI INI</div><h1>Gas terus, <span id="helloName">Player</span>.</h1><p>Progress kecil tetap progress.</p></div><div class="level-badge"><small>LEVEL</small><strong id="levelNum">1</strong></div></div>
+<div class="xp-card"><div class="xp-head"><div><span class="muted">TOTAL XP</span><h2 id="xpNum">0 <small>XP</small></h2></div><div class="rank" id="rankName">BEGINNER</div></div><div class="progress"><span id="xpBar"></span></div><div class="xp-foot"><span id="xpCurrent">0 XP</span><span id="xpNext">100 XP ke level 2</span></div></div>
+<div class="section-head"><div><div class="eyebrow">MISSION CONTROL</div><h2>Quest hari ini</h2></div><button class="text-btn" data-view="quests">Semua quest →</button></div>
+<div class="stats"><div class="stat"><span>Aktif</span><b id="activeCount">0</b></div><div class="stat"><span>Selesai</span><b id="doneCount">0</b></div><div class="stat"><span>Streak</span><b id="streakCount">0 hari</b></div></div>
+<div id="todayQuests" class="quest-list"></div>
+<button class="add-quest" id="quickAdd"><span>＋</span> Tambah quest baru</button>
+<div class="section-head lower"><div><div class="eyebrow">BUILD YOURSELF</div><h2>Area kehidupan</h2></div></div>
+<div class="areas"><button data-area="Karier"><span>◈</span><b>Karier</b><small>Kerja & masa depan</small></button><button data-area="Keuangan"><span>◇</span><b>Keuangan</b><small>Tabungan & kontrol</small></button><button data-area="Kesehatan"><span>✳</span><b>Kesehatan</b><small>Fisik & kebiasaan</small></button><button data-area="Skill"><span>⌘</span><b>Skill</b><small>Belajar & berkembang</small></button></div>
+</section>
+<section id="questsView" class="hidden"><div class="page-heading"><div class="eyebrow">YOUR MISSIONS</div><h1>Quest board</h1><p>Setiap quest yang selesai ngasih XP.</p></div><div class="filters"><button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="active">Aktif</button><button class="filter" data-filter="done">Selesai</button></div><div id="allQuests" class="quest-list"></div><button class="primary full" id="newQuest">＋ Buat quest</button></section>
+<section id="createView" class="hidden"><div class="page-heading"><div class="eyebrow">NEW MISSION</div><h1>Bikin quest.</h1><p>Mulai dari target kecil yang realistis.</p></div><form id="questForm" class="form-card"><label for="questTitle">Nama quest</label><input id="questTitle" maxlength="70" placeholder="Contoh: Belajar HTML 30 menit" required><label for="questArea">Kategori</label><select id="questArea"><option>Karier</option><option>Keuangan</option><option>Kesehatan</option><option>Skill</option><option>Personal</option></select><label for="questPeriod">Periode</label><select id="questPeriod"><option value="daily">Harian</option><option value="weekly">Mingguan</option><option value="monthly">Bulanan</option><option value="yearly">Tahunan</option></select><label for="questXp">Reward XP</label><select id="questXp"><option value="10">10 XP · Mudah</option><option value="20" selected>20 XP · Normal</option><option value="40">40 XP · Menantang</option><option value="60">60 XP · Boss quest</option></select><button class="primary full" type="submit">Simpan quest</button></form></section>
+<section id="aiView" class="hidden"><div class="page-heading"><div class="eyebrow">QUEST GENERATOR</div><h1>Butuh ide?</h1><p>Pilih area, generator bakal nyusun misi awal buat lu.</p></div><div class="form-card"><label for="aiArea">Fokus hidup</label><select id="aiArea"><option>Karier</option><option>Keuangan</option><option>Kesehatan</option><option>Skill</option><option>Personal</option></select><label for="aiLevel">Tingkat tantangan</label><select id="aiLevel"><option value="easy">Santai</option><option value="normal" selected>Normal</option><option value="hard">Niat serius</option></select><button class="primary full" id="generateBtn">Buat rekomendasi quest</button><div id="suggestions" class="suggestions"></div><small class="note">Generator versi awal memakai aturan lokal, belum terhubung ke layanan AI eksternal.</small></div></section>
+<section id="profileView" class="hidden"><div class="page-heading"><div class="eyebrow">PLAYER PROFILE</div><h1>Profil pemain</h1></div><div class="profile-card"><div class="profile-avatar" id="bigAvatar">B</div><h2 id="profileName">Player</h2><p id="profileRank">BEGINNER · LEVEL 1</p><div class="profile-stats"><div><b id="profileXp">0</b><span>Total XP</span></div><div><b id="profileDone">0</b><span>Quest selesai</span></div></div></div><button class="danger full" id="resetBtn">Reset data di perangkat ini</button><small class="note">Data versi awal tersimpan di browser perangkat ini. Belum tersinkron antarperangkat.</small></section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-view="home"><span>⌂</span>Home</button><button class="nav-item" data-view="quests"><span>▤</span>Quest</button><button class="nav-item" data-view="ai"><span>✧</span>Generator</button><button class="nav-item" data-view="profile"><span>◉</span>Profil</button></nav>
+<div id="toast" class="toast"></div>
+</div>
+<script src="./app.js"></script>
+</body></html>
