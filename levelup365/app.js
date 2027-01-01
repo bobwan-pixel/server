@@ -27,49 +27,38 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset
 document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{$('#questArea').value=b.dataset.area;show('create')});
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderAll()});
 $('#profileBtn').onclick=$('#sideProfile').onclick=()=>show('profile');
-function buildQuestPrompt(){const counts=['Karier','Keuangan','Kesehatan','Skill','Personal'].map(a=>a+': '+state.quests.filter(q=>q.area===a).length+' quest').join('\n');return \`Kamu adalah personal quest architect untuk LEVELUP 365. Susun quest yang konkret, realistis, bertahap, dan relevan. Jangan memberi motivasi kosong.
-
-PROFIL PLAYER
-- Nama: \${state.name||'Player'}
-- Level: \${level()}
-- Total XP: \${state.xp}
-- Streak: \${state.streak} hari
-- Quest saat ini: \${state.quests.length}
-- Distribusi quest:
-\${counts}
-
-KONTEKS DAN TUJUAN PLAYER
-[TULIS KONDISI SAAT INI, TUJUAN 3-12 BULAN, WAKTU LUANG, BATASAN, DAN PRIORITAS DI SINI]
-
-ATURAN
-1. Buat 8-12 quest yang saling mendukung, bukan tugas acak.
-2. Kategori: Karier, Keuangan, Kesehatan, Skill, atau Personal.
-3. Judul harus berupa tindakan spesifik dan bisa diverifikasi selesai.
-4. Sesuaikan beban dengan kondisi player. Jangan mengarang data pribadi.
-5. Campur daily, weekly, monthly, yearly. Jangan semua daily.
-6. XP hanya 10, 20, 40, atau 60 sesuai usaha.
-7. Hindari duplikasi dengan quest aktif dan jangan membuat jadwal yang bertabrakan.
-8. Jangan memberi instruksi medis, investasi, atau hukum yang berisiko sebagai kepastian.
-9. Output HANYA JSON valid tanpa Markdown fence atau penjelasan.
-
-FORMAT
-{
-  "version": 1,
-  "quests": [
-    {
-      "title": "Contoh tindakan spesifik",
-      "area": "Skill",
-      "period": "daily",
-      "difficulty": "normal",
-      "xp": 20,
-      "description": "Hasil yang harus tercapai agar quest dianggap selesai"
-    }
-  ]
-}
-Nilai area: Karier, Keuangan, Kesehatan, Skill, Personal.
-Nilai period: daily, weekly, monthly, yearly.
-Pastikan JSON bisa diparse langsung.\`}
-function csvRows(source){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<source.length;i++){const c=source[i];if(c==='"'&&quoted&&source[i+1]==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&source[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows}
+function buildQuestPrompt(){const counts=['Karier','Keuangan','Kesehatan','Skill','Personal'].map(a=>a+': '+state.quests.filter(q=>q.area===a).length+' quest').join('\\n');return [
+'Kamu adalah personal quest architect untuk LEVELUP 365. Susun quest yang konkret, realistis, bertahap, dan relevan. Jangan memberi motivasi kosong.',
+'',
+'PROFIL PLAYER',
+'- Nama: '+(state.name||'Player'),
+'- Level: '+level(),
+'- Total XP: '+state.xp,
+'- Streak: '+state.streak+' hari',
+'- Quest saat ini: '+state.quests.length,
+'- Distribusi quest:',
+counts,
+'',
+'KONTEKS DAN TUJUAN PLAYER',
+'[TULIS KONDISI SAAT INI, TUJUAN 3-12 BULAN, WAKTU LUANG, BATASAN, DAN PRIORITAS DI SINI]',
+'',
+'ATURAN',
+'1. Buat 8-12 quest yang saling mendukung, bukan tugas acak.',
+'2. Kategori: Karier, Keuangan, Kesehatan, Skill, atau Personal.',
+'3. Judul harus berupa tindakan spesifik dan bisa diverifikasi selesai.',
+'4. Sesuaikan beban dengan kondisi player. Jangan mengarang data pribadi.',
+'5. Campur daily, weekly, monthly, yearly. Jangan semua daily.',
+'6. XP hanya 10, 20, 40, atau 60 sesuai usaha.',
+'7. Hindari duplikasi dengan quest aktif dan jangan membuat jadwal yang bertabrakan.',
+'8. Jangan memberi instruksi medis, investasi, atau hukum yang berisiko sebagai kepastian.',
+'9. Output HANYA JSON valid tanpa Markdown fence atau penjelasan.',
+'',
+'FORMAT OUTPUT:',
+'{"version":1,"quests":[{"title":"Contoh tindakan spesifik","area":"Skill","period":"daily","difficulty":"normal","xp":20,"description":"Hasil yang harus tercapai agar quest dianggap selesai"}]}',
+'Nilai area: Karier, Keuangan, Kesehatan, Skill, Personal.',
+'Nilai period: daily, weekly, monthly, yearly.',
+'Pastikan JSON bisa diparse langsung.'
+].join('\\n')}function csvRows(source){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<source.length;i++){const c=source[i];if(c==='"'&&quoted&&source[i+1]==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&source[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows}
 function normalizeImported(items){if(!Array.isArray(items))throw new Error('File harus berisi array quest atau object dengan properti quests.');if(!items.length)throw new Error('Tidak ada quest yang ditemukan.');if(items.length>100)throw new Error('Maksimal 100 quest per file.');const areas=['Karier','Keuangan','Kesehatan','Skill','Personal'],periods=['daily','weekly','monthly','yearly'];return items.map((q,i)=>{if(!q||typeof q!=='object')throw new Error('Quest nomor '+(i+1)+' bukan object.');const title=String(q.title||q.name||'').trim(),area=String(q.area||q.category||'Skill').trim(),period=String(q.period||q.frequency||'daily').toLowerCase().trim(),xp=Number(q.xp!==undefined?q.xp:({easy:10,normal:20,hard:40,boss:60}[String(q.difficulty||'normal').toLowerCase()]||20));if(!title||title.length>100)throw new Error('Judul quest nomor '+(i+1)+' kosong atau lebih dari 100 karakter.');if(!areas.includes(area))throw new Error('Kategori quest nomor '+(i+1)+' tidak valid: '+area);if(!periods.includes(period))throw new Error('Periode quest nomor '+(i+1)+' tidak valid: '+period);if(![10,20,40,60].includes(xp))throw new Error('XP quest nomor '+(i+1)+' harus 10, 20, 40, atau 60.');return{title,area,period,xp,description:String(q.description||'').slice(0,300)}})}
 function parseQuestFile(name,content){const ext=name.split('.').pop().toLowerCase();if(ext==='json'||content.trim().startsWith('{')||content.trim().startsWith('[')){const raw=content.replace(/^\uFEFF/,'').trim().replace(/^\x60{3}(?:json)?\s*/i,'').replace(/\x60{3}$/,'');const data=JSON.parse(raw);return normalizeImported(Array.isArray(data)?data:data.quests)}if(ext==='csv'){const rows=csvRows(content);if(rows.length<2)throw new Error('CSV perlu header dan minimal satu baris quest.');const headers=rows.shift().map(x=>x.trim().toLowerCase());return normalizeImported(rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h,(row[i]||'').trim()]))))}const lines=content.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).filter(x=>!x.startsWith('#'));if(!lines.length)throw new Error('File teks kosong.');return normalizeImported(lines.map(line=>{const parts=line.replace(/^[-*•]\s*/,'').split('|').map(x=>x.trim());return parts.length>=2?{title:parts[0],area:parts[1]||'Skill',period:parts[2]||'daily',xp:Number(parts[3]||20),description:parts[4]||''}:{title:parts[0],area:'Skill',period:'daily',xp:20}}))}
 let pendingImported=[];
